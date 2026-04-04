@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Editing Portfolio – JL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent:   #6366f1;
+    --accent2:  #a5b4fc;
+    --red:      #fe2c55;
+    --bg:       #0a0b0f;
+    --bg2:      #111318;
+    --glass:    rgba(255,255,255,0.04);
+    --border:   rgba(255,255,255,0.07);
+    --text:     #dde3ee;
+    --muted:    #6b7280;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    background: rgba(10,11,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff 40%, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  nav ul { list-style: none; display: flex; gap: 28px; align-items: center; }
+  nav ul li a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color .2s;
+  }
+  nav ul li a:hover { color: #fff; }
+
+  nav .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background .2s, box-shadow .2s !important;
+  }
+  nav .nav-cta:hover {
+    background: #4f46e5;
+    box-shadow: 0 0 16px rgba(99,102,241,0.4);
+    color: #fff !important;
+  }
+
+  nav .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background .2s, box-shadow .2s !important;
+  }
+  nav .nav-cta:hover {
+    background: #4f46e5;
+    box-shadow: 0 0 16px rgba(99,102,241,0.4);
+    color: #fff !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(99,102,241,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    display: inline-block;
+    background: rgba(99,102,241,0.12);
+    border: 1px solid rgba(99,102,241,0.3);
+    color: var(--accent2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 3px;
+    background: linear-gradient(160deg, #fff 30%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.05;
+    margin-bottom: 18px;
+  }
+
+  .hero p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 60px 0 28px;
+  }
+
+  .section-head .pill {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .section-head h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 2px;
+    color: #fff;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .section-divider {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── LANDSCAPE GRID ── */
+  .grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 24px;
+  }
+
+  .video-card {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  .video-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(99,102,241,0.18);
+    border-color: rgba(99,102,241,0.4);
+  }
+
+  .video-card .ratio-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+  }
+
+  .video-card iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* ── VERTICAL GRID ── */
+  /*
+    KEY FIX: We scale the iframe UP so the video fills the card
+    and the player chrome / black bars are pushed outside the crop window.
+    The parent has overflow:hidden so only the video shows.
+  */
+  .vert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .vert-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vert-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(99,102,241,0.14);
+    border-color: rgba(99,102,241,0.35);
+  }
+
+  /*
+    Show the full Google Drive embed including native player controls.
+    9:19 aspect ratio = 9:16 video + extra height for the player bar at bottom.
+  */
+  .vert-crop {
+    width: 100%;
+    aspect-ratio: 9 / 20;
+    position: relative;
+    background: #000;
+    flex-shrink: 0;
+  }
+
+  .vert-crop iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .vert-info {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Highlighted viral cards */
+  .vert-card.viral {
+    border-color: rgba(99,102,241,0.5);
+    box-shadow: 0 0 0 1px rgba(99,102,241,0.2), 0 8px 32px rgba(99,102,241,0.1);
+  }
+
+  .viral-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.3);
+    color: var(--accent2);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+  }
+
+  .stat-views {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .tiktok-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: var(--red);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: opacity .2s;
+  }
+  .tiktok-link:hover { opacity: 0.75; }
+
+  /* ── EXPERTISE ── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .exp-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: border-color .3s, background .3s;
+  }
+
+  .exp-card:hover {
+    border-color: rgba(99,102,241,0.35);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .exp-icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .exp-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .exp-card p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── BACK LINK ── */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 50px;
+    text-decoration: none;
+    color: var(--accent2);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: gap .25s;
+  }
+  .back-link:hover { gap: 4px; }
+
+  /* ── HAMBURGER ── */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+    z-index: 400;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform .3s, opacity .3s;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .grid-layout { grid-template-columns: 1fr; }
+    .vert-grid   { grid-template-columns: repeat(2, 1fr); }
+    .hero h1     { font-size: 3.2rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+
+    .nav-toggle { display: flex; }
+    nav ul {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100vh;
+      background: rgba(10,11,15,0.98);
+      backdrop-filter: blur(20px);
+      padding: 90px 32px 40px;
+      z-index: 300;
+    }
+    nav ul.open { display: flex; }
+    nav ul li { width: 100%; border-bottom: 1px solid var(--border); }
+    nav ul li a { display: block; padding: 18px 0; font-size: 1.1rem; color: var(--text); }
+    nav .nav-cta { margin-top: 20px; display: block; text-align: center; padding: 14px 20px; border-radius: 10px; }
+  }
+
+  @media (max-width: 480px) {
+    .vert-grid { grid-template-columns: 1fr; }
+    .hero h1   { font-size: 2.6rem; }
+    .wrapper   { padding: 0 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">JL</div>
+  <button class="nav-toggle" aria-label="Toggle menu" onclick="this.classList.toggle('open'); document.querySelector('nav ul').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul>
+    <li><a href="index.html" onclick="document.querySelector('nav ul').classList.remove('open'); document.querySelector('.nav-toggle').classList.remove('open')">Home</a></li>
+    <li><a href="graphic-design.html" onclick="document.querySelector('nav ul').classList.remove('open'); document.querySelector('.nav-toggle').classList.remove('open')">Graphic Design</a></li>
+    <li><a href="web-development.html" onclick="document.querySelector('nav ul').classList.remove('open'); document.querySelector('.nav-toggle').classList.remove('open')">Web Dev</a></li>
+    <li><a href="mailto:jeyelpanot@gmail.com?subject=Project%20Inquiry&body=Hi%20Jeyel%2C%0A%0AI%27d%20like%20to%20work%20with%20you." class="nav-cta" onclick="document.querySelector('nav ul').classList.remove('open'); document.querySelector('.nav-toggle').classList.remove('open')">✉ Hire Me → 🚀 Start a Project</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-label">Adobe Premiere Pro &amp; After Effects</span>
+  <h1>Video Editing<br>Portfolio</h1>
+  <p>Cinematic storytelling, professional cuts, seamless transitions, color grading, and motion graphics.</p>
+</div>
+
+<div class="wrapper">
+
+  <!-- ── MONTAGE REELS ── -->
+  <div class="section-head">
+    <h3>🎬 Montage Reels</h3>
+    <div class="section-divider"></div>
+    <span class="pill">Landscape</span>
+  </div>
+
+  <div class="grid-layout">
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/1tYrzqjk3zxSjgeuwZRUHKQFOoStYc0Oy/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/14kgfmm9s4Hg4H1JPEbyikftKM0Pk8AxN/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/1AXxV2f-2PU1wyEo_4tR93QuhJKIOl2kO/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/1D2xVp3ZnTT3pBhYkjLfFz4ZRxe_rLVRw/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SHORT-FORM ── -->
+  <div class="section-head">
+    <h3>📱 Short-Form Content</h3>
+    <div class="section-divider"></div>
+    <span class="pill">Vertical</span>
+  </div>
+
+  <!-- Regular vertical clips -->
+  <div class="vert-grid">
+    <div class="vert-card">
+      <div class="vert-crop">
+        <iframe src="https://drive.google.com/file/d/1NkPdwm3-9NNZTfvUVWYXpTy2bvVrME21/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="vert-card">
+      <div class="vert-crop">
+        <iframe src="https://drive.google.com/file/d/1evMiRRGt3OI-zh-QvV5St1c99foJYSJf/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="vert-card">
+      <div class="vert-crop">
+        <iframe src="https://drive.google.com/file/d/1Bia4Sp5478dYikO_7ar5OPFs0FEMu5pX/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="vert-card">
+      <div class="vert-crop">
+        <iframe src="https://drive.google.com/file/d/1M4l6wrCh0m7C9MOlXhWS2q3c-rQV1bPb/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+
+    <!-- Viral clips -->
+    <div class="vert-card viral">
+      <div class="vert-crop">
+        <iframe src="https://drive.google.com/file/d/1zu3xHoKcgyQ2-_vl6SF9MzRYBzDhnrDz/preview" allow="autoplay"></iframe>
+      </div>
+      <div class="vert-info">
+        <span class="viral-badge">🔥 Viral</span>
+        <div class="stat-views">614.9k Views</div>
+        <a href="https://www.tiktok.com/@pinatchie" target="_blank" class="tiktok-link">
+          ♪ View on TikTok ↗
+        </a>
+      </div>
+    </div>
+    <div class="vert-card viral">
+      <div class="vert-crop">
+        <iframe src="https://drive.google.com/file/d/1mFqag9CFfGCh0TdB0WGCK_3rnPoONn_A/preview" allow="autoplay"></iframe>
+      </div>
+      <div class="vert-info">
+        <span class="viral-badge">📈 Trending</span>
+        <div class="stat-views">293.6k Views</div>
+        <a href="https://www.tiktok.com/@pinatchie" target="_blank" class="tiktok-link">
+          ♪ View on TikTok ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MOTION GRAPHICS ── -->
+  <div class="section-head">
+    <h3>⚡ Logo &amp; Motion Graphics</h3>
+    <div class="section-divider"></div>
+    <span class="pill">After Effects</span>
+  </div>
+
+  <div class="grid-layout">
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/11vkxEanxuvExDTjyK829gB3Voo5i8avh/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/1EU-rP45D29YGHAo_dgfdduypUXMRac23/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/1PtUlVqPDxn_4M6CHm_sUJFrtNr0iGCXl/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/1EwuAKh-9VykFAiCIXFa0xht8xF14XXBh/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROMOTIONAL ── -->
+  <div class="section-head">
+    <h3>📣 Promotional Projects</h3>
+    <div class="section-divider"></div>
+    <span class="pill">Commercial</span>
+  </div>
+
+  <div class="grid-layout">
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/1LsOn7sdzBmPkjYC9YcXjl-5n5lAMkC3f/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/1JY0Gcy65Alxp8JaZZCDEQ4f58SrjmWlF/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="ratio-box">
+        <iframe src="https://drive.google.com/file/d/1qKDhORnuQSeEOuYtbLd4D4vezDbnV8pV/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EXPERTISE ── -->
+  <div class="section-head">
+    <h3>✦ Expertise</h3>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="expertise-grid">
+    <div class="exp-card">
+      <span class="exp-icon">🎨</span>
+      <h4>Cinematic Color Grading</h4>
+      <p>High-impact grade work that transforms raw footage into polished, mood-driven visuals.</p>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">⚡</span>
+      <h4>Motion Graphics</h4>
+      <p>Dynamic logo animations, kinetic typography, and branded motion assets in After Effects.</p>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">🎵</span>
+      <h4>Beat-Synced Editing</h4>
+      <p>Precision cutting driven by custom sound design and music — pacing as storytelling.</p>
+    </div>
+      

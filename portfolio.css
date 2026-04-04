@@ -1,0 +1,230 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0f0f1a;
+    color: #e5e7eb;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: #111827;
+    border-bottom: 1px solid #1f2937;
+    position: fixed;       /* This keeps it "stuck" to the screen */
+    top: 0;                /* Aligns it to the very top */
+    left: 0;
+    width: 100%;           /* Ensures it stays full-width */
+    z-index: 1000;         /* Makes sure it stays on TOP of all other content */
+    
+    /* Optional: Glassmorphism effect so it looks modern */
+    background: rgba(10, 10, 15, 0.95); 
+    backdrop-filter: blur(10px); 
+    border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav li {
+    cursor: pointer;
+    color: #9ca3af;
+}
+
+nav li:hover {
+    color: #a855f7;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 80px 20px;
+}
+
+.hero img {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #a855f7;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+}
+
+.hero-text p {
+    margin: 15px 0;
+    color: #9ca3af;
+    max-width: 500px;
+}
+
+.buttons button {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* BUTTONS */
+.primary {
+    background: linear-gradient(135deg, #9333ea, #a855f7);
+    color: white;
+}
+
+.buttons button:last-child {
+    background: transparent;
+    border: 1px solid #374151;
+    color: #e5e7eb;
+}
+
+/* ABOUT */
+.about {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 10px auto;
+    color: #9ca3af;
+}
+
+/* SKILLS */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card {
+    background: #111827;
+    padding: 25px;
+    border-radius: 12px;
+    width: 260px;
+    border: 1px solid #1f2937;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+}
+
+/* VIDEO */
+.video {
+    text-align: center;
+    padding: 60px;
+}
+
+iframe {
+    width: 80%;
+    height: 400px;
+    border-radius: 12px;
+    border: 2px solid #1f2937;
+}
+
+/* PROJECTS */
+.projects {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.project-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.project {
+    background: #111827;
+    width: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #1f2937;
+}
+
+.project:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+    border-color: #a855f7;
+}
+
+.project img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.project-content {
+    padding: 15px;
+}
+
+.project-content p {
+    color: #9ca3af;
+}
+
+/* TAGS */
+.tags span {
+    display: inline-block;
+    background: #1f2937;
+    padding: 5px 10px;
+    border-radius: 10px;
+    margin: 5px;
+    font-size: 12px;
+    color: #c084fc;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+    padding: 60px;
+    color: #9ca3af;
+}
+
+html {
+    /* Match this to the height of your navbar (e.g., 70px) */
+    scroll-padding-top: 80px; 
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Custom easing */
+    position: relative;
+}
+
+/* Add a smooth underline effect on hover */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #6366f1;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
